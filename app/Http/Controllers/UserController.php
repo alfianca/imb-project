@@ -8,27 +8,20 @@ use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller
 {
-    /**
-     * List user (Super Admin & Admin)
-     */
+    // List users
     public function index()
     {
         $users = User::latest()->get();
-
         return view('users.index', compact('users'));
     }
 
-    /**
-     * Form create user
-     */
+    // Show form create user
     public function create()
     {
         return view('users.create');
     }
 
-    /**
-     * Store user baru
-     */
+    // Store new user
     public function store(Request $request)
     {
         $request->validate([
@@ -47,12 +40,10 @@ class UserController extends Controller
         ]);
 
         return redirect()->route('users.index')
-            ->with('success', 'User berhasil dibuat');
+                         ->with('success', 'User berhasil dibuat');
     }
 
-    /**
-     * Aktif / Nonaktif user
-     */
+    // Toggle active/inactive
     public function toggle(User $user)
     {
         $user->update([

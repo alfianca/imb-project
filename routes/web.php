@@ -19,7 +19,6 @@ Route::get('/login', fn () => view('auth.login'))
     ->name('login');
 
 Route::post('/login', function (Request $request) {
-
     $credentials = $request->validate([
         'email'    => ['required', 'email'],
         'password' => ['required'],
@@ -57,15 +56,11 @@ Route::post('/logout', function (Request $request) {
 
 Route::middleware('auth')->group(function () {
 
-    /*
-    | Dashboard umum (opsional)
-    */
+    // Dashboard umum (opsional, bisa jadi halaman default redirect per role)
     Route::get('/dashboard', [DashboardController::class, 'index'])
         ->name('dashboard');
 
-    /*
-    | Dashboard per Role
-    */
+    // Dashboard spesifik role
     Route::middleware('role:super_admin')->get('/super-admin', fn () =>
         view('dashboard.super_admin')
     )->name('super_admin.dashboard');
@@ -82,6 +77,7 @@ Route::middleware('auth')->group(function () {
     |--------------------------------------------------------------------------
     | USER MANAGEMENT (Super Admin & Admin)
     |--------------------------------------------------------------------------
+    | Hanya role super_admin dan admin yang bisa akses
     */
     Route::middleware('role:super_admin,admin')->group(function () {
 
